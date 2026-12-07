@@ -1,0 +1,163 @@
+@font-face{font-family:"Oswald";src:url("../fonts/oswald-var.woff2") format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/montserrat-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --bg:#F7F7F5; --ink:#111214; --grey:#6B6F76; --num:#3B3F45;
+  --card:#FFFFFF; --card-ink:#111214; --card-grey:#6B6F76;
+  --card-dark:#3B3F45; --card-dark-ink:#FFFFFF; --card-dark-grey:#D5D6D8;
+  --panel:#3B3F45; --panel-hover:#464B52; --on-panel:#FFFFFF; --on-panel-grey:#D5D6D8; --panel-rule:#6B6F76;
+  --link:#1F4E8C; --focus:#1F4E8C;
+  --shadow:rgba(17,18,20,.45);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121315; --ink:#F1F1EE; --grey:#9EA3AB; --num:#C9CCD1;
+    --card:#1B1D20; --card-ink:#F1F1EE; --card-grey:#9EA3AB;
+    --card-dark:#2C3036; --card-dark-ink:#FFFFFF; --card-dark-grey:#D5D6D8;
+    --panel:#2A2D32; --panel-hover:#34383E; --on-panel:#FFFFFF; --on-panel-grey:#D5D6D8; --panel-rule:#5A5F67;
+    --link:#8DB4EA; --focus:#8DB4EA; --shadow:rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121315; --ink:#F1F1EE; --grey:#9EA3AB; --num:#C9CCD1;
+  --card:#1B1D20; --card-ink:#F1F1EE; --card-grey:#9EA3AB;
+  --card-dark:#2C3036; --card-dark-ink:#FFFFFF; --card-dark-grey:#D5D6D8;
+  --panel:#2A2D32; --panel-hover:#34383E; --on-panel:#FFFFFF; --on-panel-grey:#D5D6D8; --panel-rule:#5A5F67;
+  --link:#8DB4EA; --focus:#8DB4EA; --shadow:rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%}
+html,body{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.oswald,h1,h2,h3{font-family:"Oswald","Arial Narrow",Impact,sans-serif}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:700 22px/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.06em;text-decoration:none}
+.nav{display:flex;gap:clamp(14px,3vw,34px)}
+.nav a{position:relative;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--grey);padding:8px 0;transition:color .25s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav a[aria-current="true"]{color:var(--ink);font-weight:700}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+@media (hover:hover){.nav a:hover{color:var(--ink)} .nav a:hover::after{transform:scaleX(1)}}
+
+/* section heads */
+section{padding:clamp(48px,7vw,96px) 0}
+.s-head{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(12px,2vw,28px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.num{font:600 clamp(96px,15vw,200px)/.78 "Oswald","Arial Narrow",sans-serif;color:var(--num);margin:0}
+.title{font:600 clamp(30px,4.6vw,60px)/1.04 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase;margin:0;letter-spacing:.005em}
+.lead{grid-column:2;margin:14px 0 0;color:var(--grey);font-size:clamp(14px,1.4vw,17px);max-width:62ch}
+
+/* 1. packages */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,28px)}
+.pack{display:flex;flex-direction:column;padding:clamp(10px,1.1vw,14px) clamp(10px,1.1vw,14px) clamp(18px,2vw,26px);background:var(--card);color:var(--card-ink);text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.pack.dark{background:var(--card-dark);color:var(--card-dark-ink)}
+.pack figure{margin:0;overflow:hidden}
+.pack figure img{width:100%;aspect-ratio:1630/975;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pack .strip{margin-top:8px;overflow:hidden}
+.pack .strip img{width:100%;aspect-ratio:1630/225;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pack .body{padding:18px 6px 0;display:flex;flex-direction:column;flex:1}
+.pack h3{margin:0;font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.1;text-transform:uppercase}
+.pack .tag{margin:8px 0 0;font-weight:700;font-size:15px}
+.pack .rule{position:relative;height:1px;background:var(--panel-rule);margin:20px 0 14px}
+.pack .rule::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.pack .price{font:600 clamp(30px,3.4vw,42px)/1.05 "Oswald","Arial Narrow",sans-serif;margin:0;white-space:nowrap;transition:letter-spacing .4s}
+.pack .incl{margin:12px 0 0;font-size:13px;color:var(--card-grey);line-height:1.5}
+.pack.dark .incl{color:var(--card-dark-grey)}
+@media (hover:hover){
+  .pack:hover{transform:translateY(-8px);box-shadow:0 26px 40px -26px var(--shadow)}
+  .pack:hover figure img{transform:scale(1.07)}
+  .pack:hover .strip img{transform:scale(1.04)}
+  .pack:hover .rule::after{transform:scaleX(1)}
+  .pack:hover .price{letter-spacing:.02em}
+}
+
+/* 2. advantages */
+.adv{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(20px,3vw,40px)}
+.item{position:relative;border-top:1px solid var(--ink);padding-top:16px}
+.item::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.item h3{margin:0 0 8px;font-weight:600;font-size:clamp(19px,1.9vw,24px);line-height:1.15;text-transform:uppercase;transition:transform .35s}
+.item p{margin:0;color:var(--grey);font-size:14px;line-height:1.55}
+@media (hover:hover){.item:hover::before{transform:scaleX(1)} .item:hover h3{transform:translateX(6px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(32px,4vw,52px)}
+.stat{border-top:1px solid var(--ink);padding-top:14px}
+.stat b{display:block;font:600 clamp(30px,3.6vw,46px)/1.05 "Oswald","Arial Narrow",sans-serif;white-space:nowrap}
+.stat span{display:block;margin-top:6px;color:var(--grey);font-size:14px}
+.panel{background:var(--panel);color:var(--on-panel);padding:clamp(24px,3vw,40px);transition:background .5s}
+.panel .kicker{margin:0;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--on-panel-grey)}
+.panel h3{margin:22px 0 0;font-weight:600;font-size:clamp(28px,3.2vw,40px);line-height:1.1;text-transform:uppercase}
+.panel p{margin:22px 0 0;color:var(--on-panel-grey);font-size:15px;line-height:1.65}
+.panel hr{border:0;height:1px;background:var(--panel-rule);margin:28px 0 22px;transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.panel .tagline{margin:0;font:600 clamp(18px,1.7vw,22px)/1.25 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase;color:var(--on-panel)}
+@media (hover:hover){.panel:hover{background:var(--panel-hover)} .panel:hover hr{transform:scaleX(1.0);background:var(--on-panel)}}
+
+/* 3. calculator */
+.calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;gap:8px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding:22px 0;transition:background .3s}
+.steps li:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.steps .n{font:600 28px/1 "Oswald","Arial Narrow",sans-serif;color:var(--num);transition:transform .35s,color .3s}
+.steps p{margin:0;font-size:16px;transition:transform .35s}
+@media (hover:hover){.steps li:hover .n{transform:translateX(6px);color:var(--ink)} .steps li:hover p{transform:translateX(6px)}}
+.calc-link{margin:28px 0 0;font-size:clamp(16px,1.6vw,19px);font-weight:700}
+.calc-link a{position:relative;display:inline-block;color:var(--link);text-decoration:none;font-weight:700;padding-bottom:3px;word-break:break-all}
+.calc-link a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.calc-link a:hover::after{transform:scaleX(0);transform-origin:left} .calc-link a{transition:letter-spacing .35s} .calc-link a:hover{letter-spacing:.02em}}
+.fmt h3{margin:0;font-weight:600;font-size:clamp(22px,2.2vw,28px);line-height:1.12;text-transform:uppercase}
+.fmt p{margin:12px 0 0;color:var(--on-panel-grey);font-size:15px;line-height:1.6}
+.fmt + hr{border:0;height:1px;background:var(--panel-rule);margin:26px 0}
+.panel .extra{margin:0;font-size:15px;color:var(--on-panel-grey);line-height:1.6}
+
+/* 4. contacts */
+.fin{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(70vh,640px)}
+.fin h2{margin:0;overflow-wrap:break-word;font:600 clamp(34px,5.4vw,72px)/1.04 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase}
+.mark{margin:0;font:700 clamp(28px,3vw,38px)/1 "Oswald","Arial Narrow",sans-serif;letter-spacing:.06em}
+.fin .txt{margin:16px 0 0;color:var(--grey);font-size:16px;max-width:46ch}
+.cta{position:relative;display:flex;align-items:center;margin-top:28px;padding:20px 24px;background:var(--panel);color:#fff;text-decoration:none;font:600 clamp(16px,1.6vw,19px)/1.2 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;isolation:isolate;transition:letter-spacing .4s,box-shadow .4s}
+.cta::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateX(-101%);transition:transform .5s cubic-bezier(.2,.7,.2,1);z-index:-1}
+:root[data-theme="dark"] .cta::before{background:#4A5057}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta::before{background:#4A5057}}
+@media (hover:hover){.cta:hover::before{transform:translateX(0)} .cta:hover{letter-spacing:.09em;box-shadow:0 22px 34px -22px var(--shadow)}}
+.phone{display:inline-block;position:relative;margin-top:30px;font-weight:700;font-size:clamp(28px,3.4vw,42px);line-height:1.1;text-decoration:none;padding-bottom:4px}
+.phone::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.phone:hover::after{transform:scaleX(1)}}
+.max{margin:6px 0 0;color:var(--grey);font-size:15px}
+.max a{position:relative;color:var(--link);font-weight:700;text-decoration:none;padding-bottom:2px}
+.max a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.max a:hover::after{transform:scaleX(0);transform-origin:left}}
+.folio{margin:26px 0 0;font-size:14px;color:var(--grey)}
+.folio a{position:relative;display:block;margin-top:6px;color:var(--link);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.folio a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transition:height .25s,bottom .25s}
+@media (hover:hover){.folio a:hover::after{height:3px;bottom:-4px}}
+
+/* responsive */
+@media (max-width:960px){
+  .adv,.calc,.fin{grid-template-columns:1fr}
+  .packs{grid-template-columns:1fr;max-width:520px}
+  .fin{min-height:0}
+}
+@media (max-width:560px){
+  .items{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .stat b{font-size:clamp(22px,7vw,30px)}
+  .brand{font-size:17px}
+  .nav{gap:12px}
+  .nav a{letter-spacing:.05em;font-size:10px}
+  .steps li{grid-template-columns:48px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
